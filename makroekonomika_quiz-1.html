@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makroekonomika Quiz</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0f1117;color:#e6edf3;min-height:100vh}
+nav{background:#161b22;border-bottom:1px solid #30363d;padding:8px 12px;position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.logo{color:#58a6ff;font-weight:700;font-size:14px;margin-right:8px}
+button{cursor:pointer;font-family:Arial,sans-serif}
+.nb{background:#21262d;border:1px solid #30363d;color:#8b949e;font-size:12px;font-weight:700;padding:7px 13px;border-radius:6px}
+.nb:hover,.nb.on{background:#58a6ff;color:#0f1117;border-color:#58a6ff}
+
+.page{display:none;max-width:700px;margin:0 auto;padding:32px 16px 80px}
+.page.show{display:block}
+
+h1{font-size:36px;font-weight:800;margin:20px 0 10px;color:#58a6ff}
+.sub{color:#8b949e;margin-bottom:32px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+@media(max-width:500px){.cards{grid-template-columns:1fr}}
+.card{background:#161b22;border:2px solid #30363d;border-radius:10px;padding:22px;text-align:left;color:#e6edf3;width:100%}
+.card:hover{border-color:#58a6ff}
+.card.g:hover{border-color:#3fb950}
+.card-t{font-size:17px;font-weight:800;margin:8px 0 6px}
+.card-d{color:#8b949e;font-size:13px}
+.badge{display:inline-block;background:#21262d;color:#58a6ff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;margin-top:8px}
+.card.g .badge{color:#3fb950}
+
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:500px){.pg{grid-template-columns:1fr}}
+.pb{background:#161b22;border:2px solid #30363d;border-radius:9px;padding:16px;text-align:left;color:#e6edf3;width:100%}
+.pb:hover{border-color:#3fb950}
+.pb .n{font-size:11px;font-weight:700;color:#3fb950;margin-bottom:3px}
+.pb .r{font-size:15px;font-weight:700}
+.pb .c{font-size:12px;color:#8b949e}
+
+.qh{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.ql{font-size:11px;font-weight:700;color:#8b949e;background:#161b22;border:1px solid #30363d;padding:4px 10px;border-radius:4px;white-space:nowrap}
+.qp{flex:1}
+.qc{display:flex;justify-content:space-between;font-size:12px;color:#8b949e;margin-bottom:5px}
+.bar{height:4px;background:#21262d;border-radius:2px}
+.fil{height:4px;background:#58a6ff;border-radius:2px;transition:width .3s}
+
+.qcard{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:24px;margin-bottom:16px}
+.qno{font-size:11px;color:#8b949e;margin-bottom:8px;font-weight:700}
+.qt{font-size:17px;font-weight:700;line-height:1.5}
+
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{background:#21262d;border:2px solid #30363d;border-radius:9px;padding:12px 15px;text-align:left;color:#e6edf3;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;width:100%}
+.opt:hover:not([disabled]){border-color:#58a6ff;background:#1a2233}
+.opt[disabled]{cursor:default}
+.ol{width:26px;height:26px;min-width:26px;border-radius:5px;background:#161b22;border:1px solid #30363d;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8b949e}
+.opt.ok{border-color:#3fb950;background:#0d2016}
+.opt.ok .ol{background:#3fb950;color:#0f1117;border-color:#3fb950}
+.opt.no{border-color:#f85149;background:#200d0d}
+.opt.no .ol{background:#f85149;color:#fff;border-color:#f85149}
+
+.ctrl{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.bp{background:#58a6ff;color:#0f1117;border:none;padding:11px 22px;border-radius:7px;font-size:14px;font-weight:700}
+.bp:hover{background:#79c0ff}
+.bg{background:#21262d;color:#e6edf3;border:1px solid #30363d;padding:11px 22px;border-radius:7px;font-size:14px;font-weight:700}
+.bg:hover{background:#2d333b}
+
+#result{text-align:center}
+.ring{width:120px;height:120px;border-radius:50%;border:4px solid #30363d;background:#161b22;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.rpct{font-size:32px;font-weight:700;color:#58a6ff}
+.rt{font-size:24px;font-weight:800;margin-bottom:8px}
+.rs{color:#8b949e;margin-bottom:24px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:24px}
+.sb{background:#161b22;border:1px solid #30363d;border-radius:9px;padding:14px}
+.sv{font-size:22px;font-weight:700;margin-bottom:3px}
+.sl{font-size:12px;color:#8b949e}
+.sb.t .sv{color:#58a6ff}.sb.c .sv{color:#3fb950}.sb.w .sv{color:#f85149}
+.rbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+
+.rv{background:#161b22;border:1px solid #30363d;border-left:3px solid #30363d;border-radius:8px;padding:14px;margin-bottom:8px;text-align:left}
+.rv.c{border-left-color:#3fb950}.rv.w{border-left-color:#f85149}
+.rq{font-size:13px;font-weight:700;margin-bottom:6px}
+.ra{font-size:12px;color:#8b949e}
+.ok{color:#3fb950}.bad{color:#f85149}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">📚 MAKROEKONOMIKA</span>
+  <button class="nb on" id="nb0" onclick="goHome()">🏠 Bosh sahifa</button>
+  <button class="nb" id="nb1" onclick="startFull()">📋 Barcha (212)</button>
+  <button class="nb" id="nb2" onclick="startPart(0)">1-bo'lim</button>
+  <button class="nb" id="nb3" onclick="startPart(1)">2-bo'lim</button>
+  <button class="nb" id="nb4" onclick="startPart(2)">3-bo'lim</button>
+  <button class="nb" id="nb5" onclick="startPart(3)">4-bo'lim</button>
+</nav>
+
+<div class="page show" id="phome">
+  <h1>Makroekonomika</h1>
+  <p class="sub">212 ta savol &bull; Har safar aralashtiriladi &bull; Natijalar ko'rsatiladi</p>
+  <div class="cards">
+    <button class="card" onclick="startFull()">
+      <div>🎯</div>
+      <div class="card-t">Barcha savollar</div>
+      <div class="card-d">212 ta savol aralashtirib beriladi</div>
+      <div class="badge">212 savol</div>
+    </button>
+    <button class="card g" onclick="togglePM()">
+      <div>📋</div>
+      <div class="card-t">Bo'limlarga ajratib</div>
+      <div class="card-d">4 ta bo'lim, har biri 53 ta savol</div>
+      <div class="badge">53 × 4</div>
+    </button>
+  </div>
+  <div class="pg" id="pm" style="display:none">
+    <button class="pb" onclick="startPart(0)"><div class="n">BO'LIM 01</div><div class="r">1–53</div><div class="c">53 ta savol</div></button>
+    <button class="pb" onclick="startPart(1)"><div class="n">BO'LIM 02</div><div class="r">54–106</div><div class="c">53 ta savol</div></button>
+    <button class="pb" onclick="startPart(2)"><div class="n">BO'LIM 03</div><div class="r">107–159</div><div class="c">53 ta savol</div></button>
+    <button class="pb" onclick="startPart(3)"><div class="n">BO'LIM 04</div><div class="r">160–212</div><div class="c">53 ta savol</div></button>
+  </div>
+</div>
+
+<div class="page" id="pquiz">
+  <div class="qh">
+    <div class="ql" id="qlbl">TEST</div>
+    <div class="qp">
+      <div class="qc"><span id="qcur">1</span><span id="qtot">/ 212</span></div>
+      <div class="bar"><div class="fil" id="qfil" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qno" id="qno">SAVOL #1</div>
+    <div class="qt" id="qtxt"></div>
+  </div>
+  <div class="opts" id="qopts"></div>
+  <div class="ctrl">
+    <button class="bg" onclick="goHome()">Chiqish</button>
+    <button class="bp" id="btnN" style="display:none" onclick="nextQ()">Keyingisi &rarr;</button>
+  </div>
+</div>
+
+<div class="page" id="presult">
+  <div class="ring"><div class="rpct" id="rpct">0%</div></div>
+  <div class="rt" id="rtit"></div>
+  <div class="rs" id="rsub"></div>
+  <div class="stats">
+    <div class="sb t"><div class="sv" id="rtot">0</div><div class="sl">Jami</div></div>
+    <div class="sb c"><div class="sv" id="rcor">0</div><div class="sl">To'g'ri</div></div>
+    <div class="sb w"><div class="sv" id="rwrn">0</div><div class="sl">Noto'g'ri</div></div>
+  </div>
+  <div class="rbtns">
+    <button class="bg" onclick="goHome()">Bosh sahifa</button>
+    <button class="bg" onclick="toggleReview()">Ko'rib chiqish</button>
+    <button class="bp" onclick="retry()">Qayta boshlash</button>
+  </div>
+  <div id="rvbox"></div>
+</div>
+
+<script>
+var DATA = [["Tut\u0131n\u0131w bahalar\u0131 indeksi neni \u00f3lsheydi?", ["Jum\u0131ss\u0131zl\u0131q d\u00e1rejesi", "Tut\u0131n\u0131w tovarlar\u0131 bahalar\u0131n\u0131\u0144 \u00f3zgeriwi", "M\u00e1mleket q\u00e1rejetleri", "Valyuta kurslar\u0131n\u0131\u0144 \u00f3zgeriwi"], 1], ["Makroekonomika neni \u00fayrenedi?", ["Ay\u0131r\u0131m firmalard\u0131\u0144 minez-qulq\u0131", "Ul\u0131wma ekonomikan\u0131\u0144 minez-qulq\u0131", "Jeke qarj\u0131", "Marketing"], 1], ["Struktural\u0131q jum\u0131s\u0131zl\u0131qt\u0131\u0144 sebebi ne?", ["Jum\u0131s or\u0131nlar\u0131n almast\u0131r\u0131w", "M\u00e1wsimlik \u00f3zgerisler", "Ekonomika d\u00fazilisini\u0144 \u00f3zgeriwi", "Siyasatta\u01f5\u0131 q\u00e1telikler"], 2], ["Frikcion jumiss\u0131zl\u0131q degeni ne?", ["Jum\u0131s izlewde waqt\u0131nsha jum\u0131ss\u0131zl\u0131q", "krizis waqt\u0131nda\u01f5\u0131 jum\u0131ss\u0131zl\u0131q", "Texnologiyal\u0131q jum\u0131ss\u0131zl\u0131q", "M\u00e1wsimlik jum\u0131ss\u0131zl\u0131q"], 0], ["Ekonomikal\u0131q t\u00f3menlew menen qanday jum\u0131ss\u0131zl\u0131q baylan\u0131sl\u0131?", ["frikcion", "m\u00e1wsimlik", "struktural\u0131q", "Ciklliq"], 3], ["Joqar\u0131 jum\u0131ss\u0131zl\u0131qt\u0131\u0144 qanday aq\u0131beti bar?", ["Investiciyalard\u0131\u0144 \u00f3siwi", "Sociall\u0131q turaqs\u0131zl\u0131q", "tut\u0131n\u0131wd\u0131\u0144 \u00f3siwi", "b\u00e1ntlikti\u0144 art\u0131w\u0131"], 1], ["Inflyaciya degen ne?", ["Ul\u0131wma baha d\u00e1rejesini\u0144 \u00f3siwi", "b\u00e1ntlikti\u0144 \u00f3siwi", "Xal\u0131qt\u0131\u0144 d\u00e1ramatlar\u0131n\u0131\u0144 \u00f3siwi", "\u00d3ndiristi\u0144 k\u00f3beytiwi"], 0], ["Talap inflyaciyas\u0131na ne sebep bolad\u0131?", ["Jalp\u0131 us\u0131n\u0131st\u0131\u0144 \u00f3siwi", "Talapt\u0131\u0144 us\u0131n\u0131stan art\u0131w\u0131", "M\u00e1mleketlik q\u00e1rejetlerdi azayt\u0131w", "Sal\u0131qlard\u0131\u0144 \u00f3siwi"], 1], ["\u00d3zine t\u00faser bahan\u0131\u0144 inflyaciyas\u0131na ne sebep bolad\u0131?", ["Ayl\u0131qlard\u0131\u0144 azay\u0131w\u0131", "\u00f3nimdarl\u0131qt\u0131\u0144 \u00f3siwi", "shiyki zat h\u00e1m energiya q\u00e1rejetlerin artt\u0131r\u0131w", "Talapt\u0131\u0144 t\u00f3menlewi"], 2], ["Giperinflyaciya degen ne?", ["Bahalard\u0131\u0144 \u00f3siwi j\u0131l\u0131na 5% ten kem", "bahalard\u0131\u0144 unams\u0131z \u00f3siwi", "bahalard\u0131\u0144 ortasha \u00f3siwi", "Bahalard\u0131\u0144 \u00f3siwi ay\u0131na 50% den art\u0131q"], 3], ["Keyns modeli neni k\u00f3rsetedi?", ["J\u00e1mi talap h\u00e1m us\u0131n\u0131st\u0131\u0144 \u00f3z ara t\u00e1siri", "inflyaciya d\u00e1rejesi", "baha turaql\u0131l\u0131\u01f5\u0131", "Sal\u0131q j\u00fagi"], 0], ["Jalp\u0131 talap p\u00e1seygen ja\u01f5dayda m\u00e1mleket ne isley alad\u0131?", ["M\u00e1mleketlik q\u00e1rejetlerdi azayt\u0131w", "sal\u0131qt\u0131 k\u00f3beytiw", "procent stavkalar\u0131n artt\u0131r\u0131w", "M\u00e1mleketlik q\u00e1rejetlerdi artt\u0131r\u0131w"], 3], ["Tut\u0131n\u0131w degen ne?", ["M\u00fat\u00e1jliklerdi qanaatland\u0131r\u0131w ush\u0131n tovar h\u00e1m x\u0131zmetlerden paydalan\u0131w", "Kapital toplaw", "ja\u0144a k\u00e1rxanalard\u0131 sh\u00f3lkemlestiriw", "tovarlard\u0131 eksport etiw"], 0], ["\u00danemlew neni anlatad\u0131?", ["aqshan\u0131 jumsaw", "D\u00e1ramatt\u0131\u0144 tut\u0131n\u0131w\u01f5a ketpegen b\u00f3legi", "M\u00e1mleket investiciyalar\u0131", "Sal\u0131qlard\u0131\u0144 k\u00f3beyiwi"], 1], ["Investiciya degeni ne?", ["K\u00fandelikli talap tovarlar\u0131n sat\u0131p al\u0131w", "Keleshekte payda al\u0131w ush\u0131n aktivlerge investiciya kirgiziw", "is haq\u0131n\u0131\u0144 k\u00f3beyiwi", "tut\u0131n\u0131w kreditleri"], 1], ["Art\u0131qsha paydalan\u0131w nelerge al\u0131p keliwi m\u00famkin?", ["jam\u01f5arman\u0131\u0144 \u00f3siwi", "b\u00e1ntlikti\u0144 \u00f3siwi", "investiciyalard\u0131\u0144 azay\u0131w\u0131", "Sal\u0131qlard\u0131\u0144 \u00f3siwi"], 2], ["Fizikal\u0131q kapital\u01f5a neler m\u0131sal bolad\u0131?", ["Bilimlendiriw", "Mashina h\u00e1m \u00faskeneler", "Kompaniya akciyalar\u0131", "Ayl\u0131q"], 1], ["Insan kapital\u0131na neler misal bolad\u0131?", ["Imaratlar h\u00e1m jollar", "Finansl\u0131q rezervler", "X\u0131zmetkerlerdi\u0144 bilim h\u00e1m k\u00f3nlikpeleri", "Pul massas\u0131"], 2], ["Tut\u0131n\u0131w h\u00e1m toplaw ortas\u0131nda duris te\u0144salmaql\u0131l\u0131qt\u0131\u0144 qanday aq\u0131beti bar?", ["Ekonomikan\u0131\u0144 toqtawi", "Ekonomikal\u0131q \u00f3siw", "Jum\u0131ss\u0131zl\u0131qt\u0131\u0144 \u00f3siwi", "Finansl\u0131q krizis"], 1], ["Byudjetti\u0144 q\u00e1rejet b\u00f3limine neler kiredi?", ["Infrastruktural\u0131q joybarlar", "M\u00e1mleketlik sal\u0131qlar", "Sal\u0131q je\u0144illikleri", "Bank amanatlar\u0131"], 0], ["Q\u00e1rejetleri d\u00e1ramatlardan k\u00f3p bolgan byudjet ne dep atalad\u0131?", ["Te\u0144 salmaql\u0131", "Deficitliq", "Proficitliq", "Nollik"], 1], ["Qays\u0131 sal\u0131q tikkeley emes sal\u0131qqa kiredi?", ["Payda sal\u0131\u01f5\u0131", "D\u00e1ramat sal\u0131\u01f5\u0131", "QQS", "M\u00falk sal\u0131\u01f5\u0131"], 2], ["Ishki m\u00e1mleket qar\u0131z\u0131 neni anlatad\u0131?", ["Xal\u0131qaral\u0131q banklerden al\u0131n\u01f5an qar\u0131zlar", "M\u00e1mleket ishinde puqaralar h\u00e1m bankler ald\u0131nda\u01f5\u0131 qar\u0131z", "XVF kreditleri", "Sawda balans\u0131"], 1], ["M\u00e1mleketti\u0144 h\u00e1dden t\u0131sqar\u0131 qar\u0131zdarl\u0131\u01f5\u0131 qanday aqibetlerge al\u0131p keliwi m\u00famkin?", ["Investiciyalard\u0131\u0144 \u00f3siwi", "Bahalard\u0131\u0144 turaql\u0131l\u0131\u01f5\u0131", "Sal\u0131qlard\u0131 azayt\u0131w", "Qar\u0131zlar\u01f5a x\u0131zmet k\u00f3rsetiw q\u00e1rejetlerini\u0144 art\u0131w\u0131"], 3], ["Miynet haq\u0131 dep nege ayt\u0131lad\u0131?", ["M\u00e1mleket q\u00e1rejetleri", "X\u0131zmetkerdi\u0144 miynet d\u00e1ramat\u0131", "Payda sal\u0131\u01f5\u0131", "Tovar bahas\u0131"], 1], ["Miynet haq\u0131n\u0131\u0144 tiykar\u01f5\u0131 funkciyas\u0131 nelerden ibarat?", ["Toplaw qural\u0131", "sal\u0131qqa tart\u0131w ilaj\u0131", "Miynet motivaciyas\u0131", "Eksport qural\u0131"], 2], ["E\u0144 kem miynet haq\u0131 degen ne?", ["M\u00e1mleket t\u00e1repinen belgilengen minimal d\u00e1ramat", "X\u0131zmetkerlerdi\u0144 ortasha d\u00e1ramat\u0131", "E\u0144 joqar\u0131 is haq\u0131", "Inflyaciya d\u00e1rejesi"], 0], ["Byudjetti\u0144 q\u00e1rejet b\u00f3limine neler kiredi?", ["M\u00e1mleketlik sal\u0131qlar", "Infrastruktural\u0131q joybarlar", "Sal\u0131q je\u0144illikleri", "Bank amanatlar\u0131"], 1], ["Q\u00e1rejetleri d\u00e1ramatlardan k\u00f3p bolgan byudjet ne dep atalad\u0131?", ["Deficitliq", "Te\u0144 salmaql\u0131", "Proficitliq", "Nollik"], 0], ["Qays\u0131 sal\u0131q tikkeley emes sal\u0131qqa kiredi?", ["Payda sal\u0131\u01f5\u0131", "D\u00e1ramat sal\u0131\u01f5\u0131", "QQS", "M\u00falk sal\u0131\u01f5\u0131"], 2], ["Ishki m\u00e1mleket qar\u0131z\u0131 neni anlatad\u0131?", ["Xal\u0131qaral\u0131q banklerden al\u0131n\u01f5an qar\u0131zlar", "M\u00e1mleket ishinde puqaralar h\u00e1m bankler ald\u0131nda\u01f5\u0131 qar\u0131z", "XVF kreditleri", "Sawda balans\u0131"], 1], ["M\u00e1mleketti\u0144 h\u00e1dden t\u0131sqar\u0131 qar\u0131zdarl\u0131\u01f5\u0131 qanday aqibetlerge al\u0131p keliwi m\u00famkin?", ["Investiciyalard\u0131\u0144 \u00f3siwi", "Bahalard\u0131\u0144 turaql\u0131l\u0131\u01f5\u0131", "Sal\u0131qlard\u0131 azayt\u0131w", "Qar\u0131zlar\u01f5a x\u0131zmet k\u00f3rsetiw q\u00e1rejetlerini\u0144 art\u0131w\u0131"], 3], ["Miynet haq\u0131 dep nege ayt\u0131lad\u0131?", ["M\u00e1mleket q\u00e1rejetleri", "X\u0131zmetkerdi\u0144 miynet d\u00e1ramat\u0131", "Payda sal\u0131\u01f5\u0131", "Tovar bahas\u0131"], 1], ["Miynet haq\u0131n\u0131\u0144 tiykar\u01f5\u0131 funkciyas\u0131 nelerden ibarat?", ["Miynet motivaciyas\u0131", "Toplaw qural\u0131", "Sal\u0131qqa tart\u0131w ilaj\u0131", "Eksport qural\u0131"], 0], ["E\u0144 kem miynet haq\u0131 degen ne?", ["X\u0131zmetkerlerdi\u0144 ortasha d\u00e1ramat\u0131", "M\u00e1mleket t\u00e1repinen belgilengen minimal d\u00e1ramat", "E\u0144 joqar\u0131 is haq\u0131", "Inflyaciya d\u00e1rejesi"], 1], ["Byudjet-sal\u0131q siyasat\u0131 procent stavkalar\u0131na qanday t\u00e1sir k\u00f3rsetedi?", ["T\u00e1sir etpeydi", "Jum\u0131ss\u0131zl\u0131qt\u0131\u0144 \u00f3siwi arqal\u0131", "Tek eksport arqal\u0131", "Pul\u01f5a bol\u01f5an talapt\u0131\u0144 \u00f3zgeriwi arqal\u0131"], 3], ["Orayl\u0131q bank inflyaciya bas\u0131m\u0131 waqt\u0131nda ne isleydi?", ["Pay\u0131z stavkalar\u0131n as\u0131rad\u0131", "Sal\u0131qlard\u0131 azaytad\u0131", "Q\u00e1rejetti artt\u0131rad\u0131", "Obligatsiyalar sh\u0131\u01f5ar\u0131w"], 0], ["Pul bazar\u0131n\u0131\u0144 turaql\u0131l\u0131\u01f5\u0131 ush\u0131n qanday sh\u00e1rt z\u00e1r\u00far?", ["Byudjet-sal\u0131q h\u00e1m monetar siyasat balans\u0131", "M\u00e1mleket qar\u0131z\u0131n\u0131\u0144 \u00f3siwi", "Sal\u0131qlard\u0131\u0144 art\u0131w\u0131", "Investiciyalard\u0131\u0144 azay\u0131w\u0131"], 0], ["LM iymekligi neni s\u00e1wlelendiredi?", ["Valyuta kurs\u0131", "Miynet bazar\u0131nda\u01f5\u0131 te\u0144 salmaql\u0131l\u0131q", "Pul bazar\u0131nda\u01f5\u0131 te\u0144salmaql\u0131l\u0131q", "Jum\u0131ss\u0131zl\u0131q d\u00e1rejesi"], 2], ["Ne ushin IS iymekligi teris q\u0131yal\u0131qqa iye?", ["Stavka k\u00f3terilgende talap artad\u0131", "Stavka k\u00f3terilse investiciya h\u00e1m jalp\u0131 talap kemeyedi", "Daramatt\u0131\u0144 \u00f3siwi sebepli", "Bahalard\u0131\u0144 t\u00f3menlewi sebepli"], 1], ["Ne ushin LM iymekligi unaml\u0131 q\u0131yal\u0131qqa iye?", ["D\u00e1ramatt\u0131\u0144 \u00f3siwi aqsha\u01f5a bol\u01f5an talapt\u0131 azaytad\u0131", "Daramat h\u00e1m stavkalar baylan\u0131sl\u0131 emes", "Procent stavkalar\u0131 aqsha\u01f5a t\u00e1sir etpeydi", "D\u00e1r\u00e1m\u00e1t \u00f3siwi pul\u01f5a bol\u01f5an talapt\u0131 as\u0131rad\u0131, bul bolsa stavkan\u0131 as\u0131rad\u0131"], 3], ["IS-LM modelinde m\u00e1mleketlik q\u00e1rejetler k\u00f3beygende ne j\u00faz beredi?", ["LM shepke j\u0131lj\u0131yd\u0131", "IS o\u0144\u01f5a j\u0131lj\u0131yd\u0131", "Stavkalard\u0131\u0144 t\u00fasiwi", "D\u00e1ramatt\u0131\u0144 azay\u0131w\u0131"], 1], ["Pul us\u0131n\u0131s\u0131n\u0131\u0144 art\u0131w\u0131 LMge qanday t\u00e1sir k\u00f3rsetedi?", ["LMdi o\u0144\u01f5a j\u0131l\u0131st\u0131rad\u0131", "LM di shepke j\u0131l\u0131st\u0131rad\u0131", "ISti o\u0144\u01f5a j\u0131l\u0131st\u0131rad\u0131", "T\u00e1sir etpeydi"], 0], ["Makroekonomikal\u0131q terbeliw degen ne?", ["Bir m\u00e1rtelik krizis", "Ekonomikal\u0131q belsendilikti\u0144 d\u00e1wirlik \u00f3zgerisleri", "H\u00fakimet reformalar\u0131", "Neft bahas\u0131n\u0131\u0144 \u00f3siwi"], 1], ["\u00d3ndiris h\u00e1m b\u00e1ntlikti\u0144 \u00f3siwi qaysi faza menen xarakterlenedi?", ["Recessiya", "Stagflyatsiya", "Krizis", "Ekspansiya"], 3], ["Recessiya basq\u0131sh\u0131nda ne j\u00faz beredi?", ["Talap artad\u0131", "\u00d3ndiris kemeyip, jum\u0131ss\u0131zl\u0131q artad\u0131", "Eksport k\u00f3beyedi", "Inflyaciya p\u00e1seyedi"], 1], ["Keyns teoriyas\u0131nda\u01f5\u0131 terbelislerdi\u0144 tiykar\u0123\u0131 faktor\u0131 qays\u0131?", ["Jalp\u0131 talapt\u0131\u0144 \u00f3zgeriwi", "Baha shoklar\u0131", "Inflyaciyan\u0131\u0144 \u00f3siwi", "S\u0131rtq\u0131 qar\u0131zlar"], 0], ["Haq\u0131yq\u0131y biznes cikl teoriyas\u0131nda terbeliw sebepleri qays\u0131?", ["Pul siyasat\u0131", "Texnologiyal\u0131q shoklar", "M\u00e1mleketlik q\u00e1rejetlerdi\u0144 \u00f3siwi", "Inflyaciya"], 1], ["Neoklassikal\u0131q teoriya terbelisler haqq\u0131nda ne deyedi?", ["Aralas\u0131wd\u0131 talap etedi", "Sal\u0131q penen joq etiw m\u00famkin", "\u00d3tkinshi h\u00e1diyseler, bazar \u00f3zi turaqlasad\u0131", "Qar\u0131z n\u00e1tiyjesi"], 2], ["T\u00f3lem balans\u0131nda neler k\u00f3rsetiledi?", ["Tek tovarlar sawdas\u0131", "M\u00e1mleketti\u0144 basqa m\u00e1mleketler menen barl\u0131q ekonomikal\u0131q operaciyalar\u0131", "Inflyaciya d\u00e1rejesi", "Pul massas\u0131"], 1], ["T\u00f3lem balans\u0131n\u0131\u0144 \u00e1meldegi esap beti neni \u00f3z ishine alad\u0131?", ["Tovarlar, xizmetler, d\u00e1ramatlar h\u00e1m transfertler", "Tek eksport", "Tek investiciyalar", "M\u00e1mleketlik q\u00e1rejetler"], 0], ["Belgilengen valyuta kurs\u0131 neni xarakterleydi?", ["Bazar menen belgilenedi", "Inflyaciya\u01f5a baylan\u0131sl\u0131", "\u00d3zgermegen", "Orayl\u0131q bank t\u00e1repinen belgilenedi"], 3], ["Sawda siyasat\u0131 nelerdi \u00f3z ishine alad\u0131?", ["Tek eksport", "Tarifler, kvotalar h\u00e1m erkin sawda kelisimleri", "Tek sal\u0131qlar", "Pul us\u0131n\u0131s\u0131"], 1], ["IS-LM-BP modeli neni k\u00f3rsetedi?", ["Tovar, aqsha h\u00e1m t\u00f3lem balans\u0131 bazarlar\u0131n\u0131\u0144 te\u0144 salmaql\u0131l\u0131\u01f5\u0131", "Talap h\u00e1m us\u0131n\u0131s balans\u0131", "B\u00e1ntlik d\u00e1rejesi", "Valyuta rezervleri"], 0], ["JI\u00d3 ne menen \u00f3lshenedi?", ["Jum\u0131ss\u0131zl\u0131q d\u00e1rejesi", "Valyuta bahas\u0131n\u0131\u0144 \u00f3zgeriwi", "M\u00e1mlekette islep sh\u0131\u01f5ar\u0131l\u01f5an barl\u0131q tovar h\u00e1m x\u0131zmetlerdi\u0144 bahas\u0131", "M\u00e1mleket q\u00e1rejetleri"], 2], ["Inflyaciya qanday \u00f3zgeshelikke iye?", ["Jum\u0131ss\u0131zl\u0131qt\u0131\u0144 \u00f3siwi", "Investiciyalard\u0131\u0144 k\u00f3beyiwi", "Xal\u0131qt\u0131\u0144 d\u00e1ramatlar\u0131n\u0131\u0144 \u00f3siwi", "Ul\u0131wma baha d\u00e1rejesini\u0144 \u00f3siwi"], 3], ["Fiskal siyasat nelerdi \u00f3z ishine alad\u0131?", ["M\u00e1mleketlik q\u00e1rejetler h\u00e1m sal\u0131qlar", "Pul massas\u0131", "Eksport h\u00e1m import", "Valyuta kurs\u0131"], 0], ["Qaysi teoriya boy\u0131nsha bazar \u00f3zin-\u00f3zi t\u00e1rtipke salad\u0131?", ["Keynsshilik", "Monetaristlik", "Klassikal\u0131q", "Minez-qul\u0131q"], 2], ["Tut\u0131n\u0131w bahalar\u0131 indeksi neni k\u00f3rsetedi?", ["Xal\u0131qt\u0131\u0144 d\u00e1ramatlar\u0131", "Tovar h\u00e1m x\u0131zmetler bahalar\u0131 d\u00e1rejesini\u0144 \u00f3zgeriwi", "JI\u00d3ni\u0144 \u00f3siwi", "Valyuta kurs\u0131"], 1], ["Monetar siyasatt\u0131\u0144 tiykar\u01f5\u0131 qural\u0131 ne?", ["Sal\u0131qlard\u0131 \u00f3zgertiw", "Ayl\u0131qlar", "M\u00e1mleket q\u00e1rejetleri", "Pay\u0131z stavkalar\u0131"], 3], ["JI\u00d3 neni k\u00f3rsetedi?", ["Sal\u0131qlard\u0131 \u00f3zgertiw", "Barl\u0131q islep sh\u0131\u01f5ar\u0131l\u01f5an tovarlar h\u00e1m x\u0131zmetlerdi\u0144 ul\u0131wma bahas\u0131", "Valyuta kurs\u0131n\u0131\u0144 \u00f3zgeriwi", "B\u00e1ntlik d\u00e1rejesi"], 1], ["Real JI\u00d3 nominal JI\u00d3 nen nesi menen par\u0131qlanad\u0131?", ["Real inflyaciyan\u0131 esapqa alad\u0131", "Real nominaldan \u00falken", "Islep sh\u0131\u01f5ar\u0131w\u01f5a baylan\u0131sl\u0131 emes", "Haq\u0131yq\u0131y dollar menen belgilengen"], 0], ["Orayl\u0131q bankti\u0144 inflyaciya\u01f5a qars\u0131 g\u00faresiwdegi tiykar\u01f5\u0131 qural\u0131 ne?", ["Pay\u0131z stavkalar\u0131n\u0131\u0144 as\u0131w\u0131", "Sal\u0131qlard\u0131 azayt\u0131w", "Is haq\u0131n\u0131\u0144 k\u00f3beyiwi", "Investiciyalard\u0131\u0144 \u00f3siwi"], 0], ["Ekonomikada talapt\u0131 kemeytiw ush\u0131n h\u00fakimet ne isleydi?", ["M\u00e1mleketlik q\u00e1rejetlerdi artt\u0131rad\u0131", "Sal\u0131qlard\u0131 azaytad\u0131", "Sal\u0131qlard\u0131 as\u0131rad\u0131", "Subsidiyalard\u0131 k\u00f3beytedi"], 2], ["Baha h\u00e1m is haq\u0131 qada\u01f5alaw\u0131n\u0131\u0144 qanday keri t\u00e1siri bar?", ["\u00d3ndiristi\u0144 \u00f3siwi", "Tovarlar jetispewshiligi", "Inflyaciyan\u0131 t\u00f3menletiw", "Investiciyalard\u0131\u0144 \u00f3siwi"], 1], ["AD iymekligi neni k\u00f3rsetedi?", ["Jalp\u0131 us\u0131n\u0131s", "Jalp\u0131 talap", "\u00d3ndiris resurslar\u0131", "Inflyaciya d\u00e1rejesi"], 1], ["Jalp\u0131 talap nelerdi \u00f3z ishine alad\u0131?", ["Tek paydalan\u0131w", "Tek eksport", "Tek investiciyalar", "Tut\u0131n\u0131w, investiciya, m\u00e1mleketlik q\u00e1rejetler h\u00e1m sap eksport"], 3], ["SRAS neni xarakterleydi?", ["Q\u0131sqa m\u00faddetli jalp\u0131 us\u0131n\u0131s", "Uzaq m\u00faddetli \u00f3siw", "Jum\u0131ss\u0131zl\u0131q", "Pul massas\u0131"], 0], ["LRAS neni k\u00f3rsetedi?", ["Potencial \u00f3ndiris d\u00e1rejesi", "Bahalard\u0131\u0144 \u00f3zgeriwi", "Q\u0131sqa m\u00faddetli dinamika", "Sal\u0131qlard\u0131\u0144 \u00f3siwi"], 0], ["Jalp\u0131 talap \u00f3skende ne j\u00faz beredi?", ["Baha d\u00e1rejesi t\u00f3menleydi", "Baha h\u00e1m islep sh\u0131\u01f5ar\u0131w artad\u0131", "B\u00e1ntlik azayad\u0131", "Eksport q\u0131sqarad\u0131"], 1], ["AD-AS modelinde te\u0144salmaql\u0131q qay jerde jaylasqan?", ["AD h\u00e1m AS kesilisiw noqat\u0131nda", "Koordinata bas\u0131nda", "Inflyaciya d\u00e1rejesinde", "Pul sektor\u0131nda"], 0], ["Jalp\u0131 talap nelerden ibarat?", ["Tek tut\u0131n\u0131wdan", "Tut\u0131n\u0131w, investiciya, m\u00e1mleketlik q\u00e1rejetler h\u00e1m sap eksport", "Tek investiciyalardan", "Sal\u0131qlar h\u00e1m eksport kvotalar\u0131nan"], 1], ["Keyns boy\u0131nsha, q\u0131sqa m\u00faddetli d\u00e1wirde \u00f3ndiris d\u00e1rejesin ne belgileydi?", ["Jalp\u0131 us\u0131n\u0131s", "J\u00e1mi talap", "Pul massas\u0131", "Valyuta kurs\u0131"], 1], ["Tut\u0131n\u0131w\u01f5a sheklengen beyimlilik degen ne?", ["Qos\u0131msha d\u00e1ramatt\u0131\u0144 tut\u0131n\u0131w\u01f5a sar\u0131plan\u01f5an \u00falesi", "D\u00e1ramatt\u0131\u0144 sal\u0131qqa ba\u01f5darlan\u01f5an b\u00f3legi", "Investiciyalard\u0131\u0144 \u00f3siwi", "K\u00e1rxanalard\u0131\u0144 \u00fanemleniwi"], 0], ["Keyns ekonomikal\u0131q kriziske qanday aralas\u0131wd\u0131 us\u0131n\u0131s etedi?", ["M\u00e1mleketlik q\u00e1rejetlerdi azayt\u0131w", "Sal\u0131qlard\u0131 k\u00f3beytiw", "M\u00e1mleketlik q\u00e1rejetlerdi k\u00f3beytiw", "Pul massas\u0131n\u0131\u0144 q\u0131sqar\u0131w\u0131"], 2], ["Keyns modelinde \u201cq\u00e1rejet k\u00f3beytiwshisi\u201d ne isleydi?", ["Investiciya effektin t\u00f3menletedi", "M\u00e1mleketlik q\u00e1rejetlerdi\u0144 t\u00e1sirin k\u00fasheytedi", "Sal\u0131qlard\u0131 artt\u0131rad\u0131", "Talapt\u0131 azaytad\u0131"], 1], ["Keyns modelinde te\u0144salmaql\u0131q neni anlatad\u0131?", ["Resurslard\u0131\u0144 tol\u0131q b\u00e1ntligi", "Eksport h\u00e1m import balans\u0131", "Inflyaciyan\u0131\u0144 joql\u0131\u01f5\u0131", "Jalp\u0131 talap h\u00e1m us\u0131n\u0131s s\u00e1ykesligi"], 3], ["M\u00e1mleket byudjeti degen ne?", ["N\u0131zamlar j\u0131y\u0131nd\u0131s\u0131", "M\u00e1mleket d\u00e1ramatlar\u0131 h\u00e1m q\u00e1rejetleri rejesi", "S\u0131rtq\u0131 sawda ba\u01f5darlamas\u0131", "Valyuta balans\u0131"], 1], ["Ekonomikada bahalar k\u00f3terilgende qanday ja\u01f5day j\u00faz beredi?", ["Sat\u0131p al\u0131w q\u00e1bileti artad\u0131", "Bahalar turaql\u0131 bolad\u0131", "Sat\u0131p al\u0131w q\u00e1bileti t\u00f3menleydi", "Eksport artad\u0131"], 2], ["Inflyaciya spiral\u0131 degen ne?", ["Ayl\u0131qlard\u0131\u0144 \u00f3siwi menen bahalard\u0131\u0144 t\u00f3menlewi", "\u00d3z-ara baha h\u00e1m is haq\u0131n\u0131\u0144 art\u0131w\u0131", "Talapt\u0131\u0144 t\u00f3menlewi", "Investiciyalard\u0131\u0144 \u00f3siwi"], 1], ["Real is haq\u0131 neni k\u00f3rsetedi?", ["Ayl\u0131qt\u0131\u0144 sat\u0131p al\u0131w q\u00e1bileti", "Inflyaciyan\u0131 esapqa alma\u01f5an summalar", "Sal\u0131qlard\u0131\u0144 ul\u0131wma summas\u0131", "Kreditti\u0144 ortasha stavkas\u0131"], 0], ["Qanday sh\u00e1rtte is haq\u0131n\u0131\u0144 \u00f3siwi inflyaciyan\u0131 keltirip sh\u0131\u01f5armayd\u0131?", ["Talap t\u00f3menlegende", "Sal\u0131qlar q\u0131sqar\u01f5anda", "Miynet \u00f3nimdarl\u0131\u01f5\u0131 artqanda", "Import k\u00f3beygende"], 2], ["Byudjet-sal\u0131q siyasat\u0131 nelerdi \u00f3z ishine alad\u0131?", ["Tek s\u0131rtq\u0131 sawda", "M\u00e1mleketlik q\u00e1rejetler h\u00e1m sal\u0131qlar", "Kurs siyasat\u0131", "Eksport siyasat\u0131"], 1], ["Sal\u0131qlard\u0131 k\u00f3beytpey tur\u0131p q\u00e1rejetler k\u00f3beytilse ne bolad\u0131?", ["Byudjet deficit\u0131 payda bolad\u0131", "Proficit j\u00fazege keledi", "Inflyaciya p\u00e1seyedi", "Jalp\u0131 talap kemeyedi"], 0], ["M\u00e1mleket byudjet deficitin qalay qaplayd\u0131?", ["Ayl\u0131qlard\u0131 q\u0131sqart\u0131w jol\u0131 menen", "Obligaciya sh\u0131\u01f5ar\u0131w menen", "Talapt\u0131\u0144 azay\u0131w\u0131 menen", "Bahalard\u0131\u0144 k\u00f3teriliwi menen"], 1], ["Sal\u0131qlard\u0131\u0144 k\u00f3beyiwi jalp\u0131 talapqa qanday t\u00e1sir k\u00f3rsetedi?", ["Joqar\u0131latad\u0131", "Eksportt\u0131 as\u0131rad\u0131", "\u00d3zgertpeydi", "T\u00fasiredi"], 3], ["IS h\u00e1m LM kesilisiw noqat\u0131 neni k\u00f3rsetedi?", ["Te\u0144 salmaql\u0131 valyuta kurs\u0131", "Daramat h\u00e1m procent stavkas\u0131n\u0131\u0144 te\u0144 salmaql\u0131l\u0131\u01f5\u0131", "Inflyaciya d\u00e1rejesi", "Byudjet te\u0144 salmaql\u0131l\u0131\u01f5\u0131"], 1], ["Ekonomikal\u0131q \u00f3siw degen ne?", ["Pul massas\u0131n\u0131\u0144 k\u00f3beyiwi", "Jum\u0131ss\u0131zl\u0131qt\u0131\u0144 azay\u0131w\u0131", "Inflyaciyan\u0131\u0144 \u00f3siwi", "Tovar h\u00e1m x\u0131zmetler islep sh\u0131\u01f5ar\u0131w k\u00f3lemini\u0144 \u00f3siwi"], 3], ["Ekonomikal\u0131q \u00f3siwdi ne \u00f3lsheydi?", ["Bahalar indeksi", "JI\u00d3", "Sawda balans\u0131", "Investiciya"], 1], ["Q\u0131sqa m\u00faddetli \u00f3siw ne menen xarakterlenedi?", ["Texnologiyal\u0131q progress penen", "Kapital \u00f3siwi menen", "Jalp\u0131 talap h\u00e1m us\u0131n\u0131st\u0131\u0144 \u00f3zgeriwi", "Innovaciya menen"], 2], ["Neokeynslik modeller nelerge itibar beredi?", ["Avtomatikal\u0131q te\u0144 salmaql\u0131q", "M\u00e1mleket aralas\u0131w\u0131n\u0131\u0144 \u00e1hmiyeti", "Jeke menshik investiciya", "Siyasattan \u01f5\u00e1rezsizlik"], 1], ["Neokeynslik d\u00e1st\u00farge qanday model kiredi?", ["Solou", "Xarrod", "Ramsey-Kass-Kupman", "Keyns"], 1], ["Neoklassikal\u0131q modellerde \u00f3siwdi\u0144 tiykar\u0123\u0131 faktor\u0131 ne?", ["Stavkalard\u0131\u0144 art\u0131w\u0131", "Sal\u0131qlard\u0131\u0144 \u00f3siwi", "Inflyaciyan\u0131\u0144 \u00f3siwi", "Texnologiyal\u0131q rawajlan\u0131w"], 3], ["Joqar\u0131 inflyaciya valyuta\u01f5a qanday t\u00e1sir k\u00f3rsetedi?", ["Bekkemleydi", "H\u00e1lsiretedi", "T\u00e1sir etpeydi", "Eksportt\u0131 arzanlatad\u0131"], 1], ["T\u00f3lem balans\u0131 deficitinde ne j\u00faz beredi?", ["Valyuta t\u00f3menleydi", "Valyuta bekkemlenedi", "Eksport artad\u0131", "Rezervler art\u0131p barad\u0131"], 0], ["Ashiq ekonomikal\u0131q mektepte makroekonomikal\u0131q siyasat nelerdi \u00f3z ishine alad\u0131?", ["Tek ishki ilajlar", "Tek eksport", "Tek fiskal", "Fiskal, monetar, valyuta h\u00e1m sawda siyasat\u0131"], 3], ["Ash\u0131q ekonomikada m\u00e1mleket q\u00e1rejetleri k\u00f3beygende ne j\u00faz beredi?", ["Import azayad\u0131", "Import k\u00f3beyedi", "Eksport azayad\u0131", "Valyuta bekkemlenedi"], 1], ["Procent stavkalar\u0131n\u0131\u0144 k\u00f3teriliwi neni \u00e1melge as\u0131rad\u0131?", ["Talapt\u0131 artt\u0131rad\u0131", "Valyutan\u0131 t\u00f3menletedi", "D\u00e1ramatt\u0131 kemeytedi", "Kapitald\u0131 tartad\u0131 h\u00e1m valyutan\u0131 bekkemleydi"], 3], ["Valyuta intervenciyas\u0131 degen ne?", ["Sal\u0131qlard\u0131\u0144 k\u00f3beyiwi", "Orayl\u0131q bank valyutas\u0131n sat\u0131p al\u0131w yamasa sat\u0131w", "Kvotalar", "Q\u00e1rejetler"], 1], ["Ekonomika strukturas\u0131n\u0131\u0144 \u00f3zgeriwi menen baylan\u0131sl\u0131 jumiss\u0131zl\u0131qt\u0131\u0144 qanday t\u00fari bar?", ["Cikll\u0131q", "Frikcion", "Struktural\u0131q", "M\u00e1wsimlik"], 2], ["Procent stavkalar\u0131n\u0131\u0144 k\u00f3teriliwi qanday t\u00e1sir k\u00f3rsetedi?", ["Tut\u0131n\u0131wd\u0131 xoshametleydi", "Inflyaciyan\u0131 kemeytedi", "Investiciyalard\u0131 artt\u0131rad\u0131", "Kreditler bahas\u0131n azaytad\u0131"], 1], ["Sawda balans\u0131 neni k\u00f3rsetedi?", ["Eksport h\u00e1m importt\u0131\u0144 parq\u0131", "M\u00e1mleket q\u00e1rejetleri", "Valyuta rezervleri", "Jum\u0131ss\u0131zl\u0131q d\u00e1rejesi"], 0], ["Byudjet deficiti degen ne?", ["Daramatlar q\u00e1rejetlerden k\u00f3p", "Q\u00e1rejetler d\u00e1ramatlardan k\u00f3p", "Sal\u0131qlard\u0131\u0144 art\u0131p bar\u0131w\u0131", "Byudjet profitsiti"], 1], ["Ekonomikal\u0131q terbelisler degenimiz ne?", ["JI\u00d3n\u0131\u0144 turaql\u0131 \u00f3siwi", "Ekonomikal\u0131q belsendilikti\u0144 d\u00e1wirli \u00f3zgeriwi", "Bahalard\u0131\u0144 tos\u0131nnan \u00f3zgeriwi", "Sal\u0131qlard\u0131\u0144 \u00f3zgeriwi"], 1], ["Ekonomikan\u0131\u0144 maksimal k\u00f3teriliw basq\u0131sh\u0131 ne dep atalad\u0131?", ["T\u00fap", "Recessiya", "Sh\u0131\u0144", "Qayta tikleniw"], 2], ["Recessiyan\u0131 ne xarakterleydi?", ["\u00d3ndiristi\u0144 \u00f3siwi", "Jum\u0131ss\u0131zl\u0131qt\u0131\u0144 art\u0131w\u0131 h\u00e1m \u00f3ndiristi\u0144 t\u00f3menlewi", "Jum\u0131ss\u0131zl\u0131qt\u0131\u0144 azay\u0131w\u0131", "Investiciyalard\u0131\u0144 \u00f3siwi"], 1], ["Neoklassikler m\u00e1mleketti\u0144 roli haqq\u0131nda ne deydi?", ["Aktiv aralas\u0131w\u0131 kerek", "Q\u00e1rejetti k\u00f3beytiw", "Sal\u0131qlard\u0131 artt\u0131r\u0131w kerek", "Bazar \u00f3zin-\u00f3zi basqar\u0131w\u01f5a uq\u0131pl\u0131"], 3], ["Kapital esap beti neni k\u00f3rsetedi?", ["Sawda\u01f5a baylan\u0131sl\u0131 bolma\u01f5an kapital a\u01f5\u0131mlar\u0131", "Sal\u0131qlar", "Tek \u00f3tkizbeler", "Byudjet operaciyalar\u0131"], 0], ["Finans esap beti neni k\u00f3rsetedi?", ["Investiciya h\u00e1m kreditler h\u00e1reketi", "Tut\u0131n\u0131wsh\u0131 q\u00e1rejetleri", "Neftti\u0144 bahas\u0131", "M\u00e1mleket qar\u0131z\u0131"], 0], ["\u00c1meldegi esap betti\u0144 art\u0131qsha mu\u01f5dar\u0131 degen ne?", ["Import eksporttan k\u00f3p", "Eksport importtan art\u0131q", "Teris balans", "Qar\u0131zd\u0131\u0144 \u00f3siwi"], 1], ["Byudjetti\u0144 d\u00e1ramat b\u00f3limi nelerdi \u00f3z ishine alad\u0131?", ["Sociall\u0131q t\u00f3lemler", "Infrastruktura investiciyalar\u0131", "Sal\u0131qlar h\u00e1m baj\u0131lar", "M\u00e1mleket qar\u0131z\u0131"], 2], ["Turaql\u0131 bahalarda real JI\u00d3ni\u0144 \u00f3siwi bul", ["\u00d3ndiristi\u0144 \u00f3siwi", "Bahalard\u0131\u0144 \u00f3siwi", "Sal\u0131qlard\u0131\u0144 \u00f3siwi", "Importt\u0131\u0144 \u00f3siwi"], 0], ["Eger nominal JI\u00d3 realdan tezirek \u00f3sse, bul", ["Inflyaciya", "Deflyaciya", "Eksportt\u0131\u0144 \u00f3siwi", "P\u00e1seyiw"], 0], ["M\u00e1mleketlik q\u00e1rejetlerdi\u0144 k\u00f3beyiwi, basqalar te\u0144 bol\u01f5anda nelerge al\u0131p keledi?", ["Bahalard\u0131\u0144 t\u00fasiwi", "Talapt\u0131\u0144 t\u00f3menlewi", "Talapt\u0131\u0144 \u00f3siwi", "Sal\u0131qlard\u0131\u0144 \u00f3siwi"], 2], ["Procent stavkas\u0131n\u0131\u0144 t\u00f3menlewi t\u00f3mendegilerdi\u0144 qays\u0131s\u0131n xoshametleydi?", ["Investiciya", "Sal\u0131qlar", "Import", "Jum\u0131ss\u0131zl\u0131q"], 0], ["Keynsian modelinde sal\u0131qlard\u0131\u0144 \u00f3siwi bul", ["Investiciyalard\u0131\u0144 \u00f3siwi", "Talapt\u0131\u0144 \u00f3siwi", "Eksportt\u0131\u0144 \u00f3siwi", "Talapt\u0131\u0144 t\u00f3menlewi"], 3], ["Eger ekonomika potencialdan joqar\u0131 bolsa, onda bul", ["Inflyatsion \u00fazilis", "Recessiya", "Deficit", "Proficit"], 0], ["Haq\u0131yq\u0131y JI\u00d3 potenciall\u0131dan t\u00f3men bolsa, t\u00f3mendegilerdi\u0144 qays\u0131 biri j\u00fazege keledi?", ["Recessiya \u00faziliwi", "Inflyaciya", "K\u00f3teriliw", "Sh\u0131\u0144"], 0], ["Jum\u0131ss\u0131zl\u0131qt\u0131\u0144 k\u00f3beyiwi neni kemeytedi?", ["Sal\u0131qlar", "Inflyaciya", "Eksport", "D\u00e1ramat"], 3], ["Q\u0131sqa m\u00faddetli Fillips iymekligi t\u00f3mendegilerdi qays\u0131 birin k\u00f3rsetedi?", ["Keri baylan\u0131s", "Tuwr\u0131 baylan\u0131s", "Baylan\u0131s\u0131 joq", "S\u0131z\u0131ql\u0131l\u0131q"], 0], ["Uzaq m\u00faddetli Fillips iymekligini\u0144 formas\u0131 qanday?", ["Vertikal", "Gorizontal", "Q\u0131ya", "Parabola"], 0], ["Pul massas\u0131n\u0131\u0144 k\u00f3beyiwi, basqalar te\u0144 bol\u01f5anda bul", ["Talapt\u0131\u0144 t\u00f3menlewi", "Inflyaciyan\u0131\u0144 t\u00f3menlewi", "Inflyaciyan\u0131\u0144 \u00f3siwi", "Investiciyalard\u0131\u0144 t\u00fasiwi"], 2], ["\u201cArzan pullar\u201d siyasat\u0131na t\u00f3mendegilerdi\u0144 qays\u0131 biri kiredi?", ["Sal\u0131qlard\u0131\u0144 \u00f3siwi", "Stavkan\u0131\u0144 \u00f3siwi", "Stavkan\u0131\u0144 p\u00e1seyiwi", "Q\u00e1rejetlerdi\u0144 azay\u0131w\u0131"], 2], ["Rezerv normas\u0131n\u0131\u0144 t\u00f3menlewi neni a\u0144latad\u0131?", ["Sal\u0131qlard\u0131\u0144 \u00f3siwi", "Kreditlerdi\u0144 t\u00f3menlewi", "Kreditlerdi\u0144 \u00f3siwi", "Investiciyalard\u0131\u0144 t\u00f3menlewi"], 2], ["Devalvaciya t\u00f3mendegilerdi\u0144 qays\u0131s\u0131 sebep bolad\u0131?", ["Eksportt\u0131\u0144 \u00f3siwi", "Importt\u0131\u0144 \u00f3siwi", "Eksportt\u0131\u0144 t\u00f3menlewi", "Bahalard\u0131\u0144 t\u00f3menlewi"], 0], ["Valyutan\u0131\u0144 bekkemleniwi t\u00f3mendegilerdi\u0144 qays\u0131 birine al\u0131p keledi?", ["Inflyaciyan\u0131\u0144 \u00f3siwi", "Eksportt\u0131\u0144 \u00f3siwi", "Importt\u0131\u0144 t\u00f3menlewi", "Importt\u0131\u0144 \u00f3siwi"], 3], ["Eger paydalan\u0131w\u01f5a sheklengen beyimlilik joqar\u0131 bolsa, ol t\u00f3mendegilerdi\u0144 qays\u0131 birine al\u0131p keledi?", ["\u00dalken multiplikator", "Kishi multiplikator", "Effekt joq", "Sal\u0131qlard\u0131\u0144 \u00f3siwi"], 0], ["J\u0131ynalmalard\u0131\u0144 k\u00f3beyiwi t\u00f3mendegilerdi\u0144 qays\u0131 birin p\u00e1seytedi?", ["Sal\u0131qlar", "Investiciya", "Tut\u0131n\u0131w", "Eksport"], 2], ["\u201c\u00danemlilik paradoks\u0131\u201d neni a\u0144latad\u0131?", ["Daramatt\u0131\u0144 t\u00fasiwi", "D\u00e1ramatt\u0131\u0144 \u00f3siwi", "Bahalard\u0131\u0144 \u00f3siwi", "Sal\u0131qlard\u0131\u0144 \u00f3siwi"], 0], ["Q\u00e1rejetlerdi\u0144 \u00f3siwi bul", ["Deflyaciya", "Talap inflyaciyas\u0131", "Q\u00e1rejetler inflyaciyas\u0131", "Eksportt\u0131\u0144 \u00f3siwi"], 2], ["Is haq\u0131 \u00f3skende \u00f3ndiris \u00f3spese bul nege al\u0131p keledi?", ["Inflyaciya", "Deflyaciya", "JI\u00d3ni\u0144 \u00f3siwi", "Bahalard\u0131\u0144 t\u00f3menlewi"], 0], ["Avtomatikal\u0131q stabilizatorlar\u01f5a t\u00f3mendegilerdi\u0144 qays\u0131 biri kiredi?", ["Sal\u0131qlar", "Eksport", "Import", "Kreditler"], 0], ["Progressiv sal\u0131qlar p\u00e1seygende qanday ja\u01f5day\u01f5a al\u0131p keledi?", ["Inflyaciyan\u0131 tezlestiredi", "P\u00e1seyiwdi k\u00fasheytedi", "T\u00e1sir etpeydi", "T\u00f3menlewdi jumsartad\u0131"], 3], ["Byudjet deficiti p\u00e1seygende qanday ja\u01f5day\u01f5a al\u0131p keledi?", ["Talapt\u0131 xoshametleydi", "Talapt\u0131 azaytad\u0131", "JI\u00d3di kemeytedi", "Sal\u0131qlard\u0131 as\u0131rad\u0131"], 0], ["M\u00e1mleket qar\u0131z\u0131n\u0131\u0144 art\u0131w\u0131 t\u00f3mendegilerdi\u0144 qays\u0131 birine sebep bol\u0131w\u0131 m\u00famkin?", ["Eksportt\u0131\u0144 t\u00f3menlewi", "Bahalard\u0131\u0144 t\u00f3menlewi", "Importt\u0131\u0144 \u00f3siwi", "Paydalard\u0131\u0144 \u00f3siwi"], 2], ["Q\u0131s\u0131p sh\u0131\u01f5ar\u0131w effekti - bul", ["Investiciyalard\u0131\u0144 azay\u0131w\u0131", "Investiciyalard\u0131\u0144 \u00f3siwi", "Eksportt\u0131\u0144 \u00f3siwi", "Sal\u0131qlard\u0131\u0144 t\u00fasiwi"], 0], ["Tol\u0131q jum\u0131s penen b\u00e1nt bol\u01f5anda jum\u0131ss\u0131zl\u0131qt\u0131\u0144 qanday t\u00fari bolad\u0131?", ["T\u00e1biyiy", "Nollik", "Maksimal", "Cikll\u0131q"], 0], ["Frikcion jumiss\u0131zl\u0131q ne menen baylan\u0131sl\u0131?", ["Jum\u0131s izlew", "Ekonomikan\u0131\u0144 t\u00f3menlewi", "Texnologiyalar", "Sal\u0131qlar"], 0], ["Struktural\u0131q jumiss\u0131zl\u0131q ne sebepten payda bolad\u0131?", ["Talapt\u0131\u0144 t\u00f3menlewi", "Ekonomikan\u0131\u0144 \u00f3zgeriwi", "Bahalard\u0131\u0144 \u00f3siwi", "Sal\u0131qlar"], 1], ["Cikll\u0131q jum\u0131ss\u0131zl\u0131q ne menen baylan\u0131sl\u0131?", ["T\u00f3menlew", "\u00d3siw", "Import", "Eksport"], 0], ["Ouken nizam\u0131 qanday baylan\u0131st\u0131 s\u00e1wlelendiredi?", ["Sal\u0131qlar h\u00e1m eksport", "Bahalar h\u00e1m d\u00e1ramat", "JI\u00d3 h\u00e1m jum\u0131ss\u0131zl\u0131q", "Import h\u00e1m talap"], 2], ["Investiciyalard\u0131\u0144 k\u00f3beyiwi AD n\u0131 qalay\u0131nsha \u00f3zgertedi?", ["O\u0144\u01f5a", "Shepke", "Joqar\u0131\u01f5a", "T\u00f3menge"], 0], ["Sal\u0131qlard\u0131\u0144 k\u00f3beyiwi AD n\u0131 qalay\u0131nsha \u00f3zgertedi?", ["O\u0144\u01f5a", "Shepke", "Joqar\u0131\u01f5a", "T\u00f3menge"], 1], ["Texnologiyalard\u0131\u0144 rawajlan\u0131w\u0131 AS n\u0131 qalay\u0131nsha \u00f3zgertedi?", ["O\u0144\u01f5a", "Shepke", "Joqar\u0131\u01f5a", "T\u00f3menge"], 0], ["Sh\u0131\u01f5\u0131nlard\u0131\u0144 \u00f3siwi AS n\u0131 qalay\u0131nsha \u00f3zgertedi?", ["T\u00f3menge", "O\u0144\u01f5a", "Joqar\u0131\u01f5a", "Shepke"], 3], ["Uzaq m\u00faddetli AS t\u0131\u0144 formas\u0131 qanday?", ["Q\u0131ya", "Gorizontal", "Vertikal", "Iymeklik"], 2], ["Q\u0131sqa m\u00faddetli AS t\u0131\u0144 formas\u0131 qanday?", ["\u00d3siwshi", "T\u00f3menlewshi", "Vertikal", "Tegis"], 0], ["Bahalard\u0131\u0144 \u00f3siwi neni t\u00f3menletedi?", ["Haq\u0131yq\u0131y d\u00e1ramatlar", "Nominal d\u00e1ramatlar", "Eksport", "Import"], 0], ["Importt\u0131\u0144 art\u0131w\u0131 neni t\u00f3menletedi?", ["D\u00e1ramat", "Inflyaciya", "Sal\u0131qlar", "JI\u00d3"], 3], ["Eksportt\u0131\u0144 k\u00f3beyiwi neni k\u00f3beytedi?", ["JI\u00d3", "Inflyaciya", "Sal\u0131qlar", "D\u00e1ramat"], 0], ["Real kurs t\u00e1siri ne zatqa t\u00e1sir etedi?", ["Sawda", "Sal\u0131qlar", "D\u00e1ramat", "Sh\u0131\u01f5\u0131nlar"], 0], ["T\u00f3lemler balans\u0131na t\u00f3mendegilerdi\u0144 qays\u0131s\u0131 kiredi?", ["Sal\u0131qlar", "Esaplar", "D\u00e1ramat", "Q\u00e1rejetler"], 1], ["\u00c1meldegi esapqa t\u00f3mendegilerdi\u0144 qays\u0131s\u0131 kiredi?", ["Sawda", "Sal\u0131qlar", "D\u00e1ramat", "Sh\u0131\u01f5\u0131w"], 0], ["Kapital esab\u0131na t\u00f3mendegilerdi\u0144 qays\u0131s\u0131 kiredi?", ["Sawda-sat\u0131q", "Investiciya", "Sal\u0131qlar", "D\u00e1ramat"], 1], ["Kurst\u0131\u0144 k\u00f3teriliwi t\u00f3mendegilerdi\u0144 qays\u0131s\u0131n p\u00e1seytedi?", ["Eksport", "Import", "D\u00e1ramat", "Sal\u0131qlar"], 1], ["Kurst\u0131\u0144 p\u00e1seyiwi neni k\u00f3beytedi?", ["Import", "Eksport", "D\u00e1ramat", "Sal\u0131qlar"], 1], ["Mu\u01f5darl\u0131q teoriyas\u0131 bul (formulas\u0131)", ["Y = C + I", "AD = AS", "MV = PY", "NX = EX \u2212 IM"], 2], ["Pul aylan\u0131w tezligi bul", ["Pul aylan\u0131s\u0131", "Aqshan\u0131\u0144 \u00f3siwi", "Pul d\u00e1ramat\u0131", "Puld\u0131\u0144 sarplan\u0131w\u0131"], 0], ["Pul tezligini\u0144 \u00f3siwi bul", ["Bahalard\u0131\u0144 \u00f3siwi", "Bahalard\u0131\u0144 t\u00f3menlewi", "Sal\u0131qlard\u0131\u0144 \u00f3siwi", "Talapt\u0131\u0144 t\u00f3menlewi"], 0], ["Pul\u01f5a bol\u01f5an talap ne zatqa baylan\u0131sl\u0131?", ["D\u00e1ramat", "Sal\u0131q", "Eksport", "Import"], 0], ["Pul us\u0131n\u0131s\u0131n kim qada\u01f5alayd\u0131?", ["\u00day xojal\u0131\u01f5\u0131", "Firmalar", "Orayl\u0131q bank", "Bazar"], 2], ["Inflyaciyal\u0131q k\u00fatilmeler qanday t\u00e1sir \u00f3tkeredi?", ["T\u00e1siri joq", "Inflyaciyan\u0131 kemeytedi", "Inflyaciyan\u0131 k\u00fasheytedi", "Talapt\u0131 azaytad\u0131"], 2], ["Adaptiv k\u00fatilmeler bul", ["\u00d3tken t\u00e1jiriybe", "Keleshek", "Tosattan bol\u0131w", "Sal\u0131qlar"], 0], ["Likvidli qaqpan bul", ["Joqar\u0131 stavkalar", "T\u00f3men stavkalar", "Sal\u0131qlard\u0131\u0144 \u00f3siwi", "JI\u00d3ni\u0144 t\u00fasiwi"], 1], ["Potencial JI\u00d3 ne zatqa baylan\u0131sl\u0131?", ["Eksport", "Sal\u0131qlar", "Resurslar", "Import"], 2], ["Xal\u0131qt\u0131\u0144 k\u00f3beyiwi qanday ja\u01f5day\u01f5a al\u0131p keledi?", ["Bahalard\u0131\u0144 \u00f3siwi", "Sal\u0131qlard\u0131\u0144 \u00f3siwi", "Miynetti\u0144 \u00f3siwi", "JI\u00d3ni\u0144 t\u00fasiwi"], 2], ["Kapitald\u0131\u0144 \u00f3siwi qanday ja\u01f5day\u01f5a al\u0131p keledi?", ["\u00d3ndiristi\u0144 \u00f3siwi", "\u00d3ndiristi\u0144 t\u00fasiwi", "Sal\u0131qlard\u0131\u0144 \u00f3siwi", "Talapt\u0131\u0144 t\u00f3menlewi"], 0], ["Innovaciyalar qanday ja\u01f5day\u01f5a al\u0131p keledi?", ["N\u00e1tiyjelilikti\u0144 \u00f3siwi", "N\u00e1tiyjelilikti\u0144 t\u00fasiwi", "Sal\u0131qlard\u0131\u0144 \u00f3siwi", "Talapt\u0131\u0144 t\u00f3menlewi"], 0], ["AD quram\u0131 qanday (formulas\u0131)?", ["I + NX", "C + I", "G + NX", "C + I + G + NX"], 3], ["MPC (m\u00f3lsherlengen tut\u0131n\u0131w\u01f5a beyimlilik) bul", ["Tut\u0131n\u0131w \u00falesi", "D\u00e1ramat \u00falesi", "Sal\u0131q \u00falesi", "Payda \u00falesi"], 0], ["MPS (m\u00f3lsherlengen j\u0131ynaw\u01f5a beyimlilik) bul", ["D\u00e1ramat \u00falesi", "J\u0131ynawlar \u00falesi", "Sal\u0131q \u00falesi", "Payda \u00falesi"], 1], ["IS iymekligi neni a\u0144latad\u0131?", ["Tovarlar bazar\u0131", "Aqsha bazar\u0131", "Miynet bazar\u0131", "Jer bazar\u0131"], 0], ["LM iymekligi neni a\u0144latad\u0131?", ["Miynet bazar\u0131", "Tovarlar bazar\u0131", "Pul bazar\u0131", "Jer bazar\u0131"], 2], ["IS-LM kesilisiwi bul", ["Te\u0144salmaql\u0131q", "Te\u0144 salmaqs\u0131zl\u0131q", "\u00d3siw", "P\u00e1seyiw"], 0], ["Puld\u0131\u0144 \u00f3siwi LM n\u0131 qalay\u0131nsha \u00f3zgertedi?", ["T\u00f3menge", "Shepke", "Joqar\u0131\u01f5a", "O\u0144\u01f5a"], 3], ["Sal\u0131qlard\u0131\u0144 k\u00f3beyiwi IS t\u0131 qalay\u0131nsha \u00f3zgertedi?", ["Shepke", "O\u0144\u01f5a", "Joqar\u0131\u01f5a", "T\u00f3menge"], 0], ["Uzaq m\u00faddetli \u00f3siw neler menen an\u0131qlanad\u0131?", ["Texnologiyalar", "Sal\u0131qlar", "Eksport", "Import"], 0], ["Solou modelinde t\u00f3mendegiden qays\u0131s\u0131 \u00f3sedi?", ["D\u00e1ramat", "Sal\u0131qlar", "Bahalar", "Kapital"], 3], ["Amortizaciya bul", ["Sal\u0131q", "Kapital \u00f3siwi", "D\u00e1ramat", "Kapitald\u0131\u0144 toz\u0131w\u0131"], 3], ["Solou modelindegi \u00fanemlewler bul", ["\u00d3siw deregi", "Rol joq", "\u00d3siwdi\u0144 t\u00fasiwi", "Sal\u0131q"], 0], ["Ash\u0131q ekonomika bul", ["S\u0131rtq\u0131 sawda", "Jaw\u0131q", "Bazar\u0131 joq", "Puls\u0131z"], 0], ["Jaw\u0131q ekonomika bul", ["Import bar", "Eksport bar", "S\u0131rtq\u0131 sawda joq", "Valyutalar bar"], 2], ["Sap kapital kirip keliwi bul", ["Investiciyan\u0131\u0144 kiriwi", "Investiciya sh\u0131\u01f5\u0131w\u0131", "H\u00e1reket joq", "Balans"], 0], ["Te\u0144 salmaql\u0131 kurs neni a\u0144latad\u0131?", ["Sal\u0131qlar balans\u0131", "Tovarlar balans\u0131", "Valyutalar balans\u0131", "D\u00e1r\u00e1m\u00e1tlar balans\u0131"], 2], ["Valyuta spekulyaciyas\u0131 neni a\u0144latad\u0131?", ["Payda k\u00fatiliwi", "Z\u0131yan k\u00fatiliwi", "K\u00fatilmeydi", "Sal\u0131qlar"], 0], ["Us\u0131n\u0131s shoklar\u0131 neni a\u0144latad\u0131?", ["AD n\u0131\u0144 j\u0131lj\u0131w\u0131", "AS t\u0131\u0144 jilj\u0131w\u0131", "Talapt\u0131\u0144 \u00f3siwi", "Talapt\u0131\u0144 t\u00f3menlewi"], 1], ["Talap shoklar\u0131 neni a\u0144latad\u0131?", ["AD n\u0131\u0144 j\u0131lj\u0131w\u0131", "AS t\u0131\u0144 j\u0131lj\u0131w\u0131", "Us\u0131n\u0131st\u0131\u0144 \u00f3siwi", "Us\u0131n\u0131st\u0131\u0144 t\u00fasiwi"], 0], ["Emissiya neni qaplayd\u0131?", ["D\u00e1ramat", "Proficit", "Balans", "Deficit"], 3], ["Uzaq m\u00faddetli inflyaciya bul", ["Pul faktor\u0131", "Real faktor", "Sal\u0131q", "Eksport"], 0], ["Q\u0131sqa m\u00faddetli inflyaciya bul", ["D\u00e1ramat", "Sal\u0131q", "Talap faktor\u0131", "Eksport"], 2], ["Giperinflyaciya qanday bolad\u0131?", ["Nollik", "T\u00f3men", "Ortasha", "J\u00fad\u00e1 joqar\u0131"], 3], ["Baha turaql\u0131l\u0131\u01f5\u0131 neni a\u0144latad\u0131?", ["Joqar\u0131 inflyaciya", "P\u00e1s inflyaciya", "Deflyaciya", "Sal\u0131qlard\u0131\u0144 \u00f3siwi"], 1], ["Ekonomikal\u0131q siyasat bul", ["Q\u00e1rejetler", "D\u00e1ramat", "Ekonomikan\u0131 t\u00e1rtipke sal\u0131w", "Sal\u0131qlar"], 2], ["N\u00e1tiyjeli talap bul", ["Haq\u0131yq\u0131y talap", "Potencial talap", "Bolajaq talap", "Tosattan talap"], 0], ["Marjinal analiz neni a\u0144latad\u0131?", ["Ul\u0131wma mu\u01f5darlar", "Ortasha mu\u01f5darlar", "Sheklengen mu\u01f5darlar", "Turaql\u0131lar mu\u01f5darlar"], 2], ["Racional ta\u0144law bul", ["Maksimal payda", "Minimal payda", "Paydas\u0131 joq", "Ja\u01f5day"], 0], ["Alternativ q\u00e1rejetler bul", ["Payda", "D\u00e1ramat", "Sal\u0131q", "Jo\u01f5al\u01f5an payda"], 3], ["Sheklengen paydal\u0131l\u0131q bul", ["Ul\u0131wma payda", "Qos\u0131msha payda", "Nollik", "Ortasha"], 1], ["\u00d3ndirislik potencial degeni bul", ["Ortasha islep sh\u0131\u01f5ar\u0131w", "Minimal islep sh\u0131\u01f5ar\u0131w", "Maksimal islep sh\u0131\u01f5ar\u0131w", "Nol islep sh\u0131\u01f5ar\u0131w"], 2], ["Ekonomikal\u0131q te\u0144salmaql\u0131l\u0131q degeni bul", ["K\u00fashlerdi\u0144 te\u0144salmaql\u0131l\u0131\u01f5\u0131", "K\u00fashti\u0144 \u00f3siwi", "K\u00fashti\u0144 p\u00e1seyiwi", "Nol"], 0], ["Bahada\u01f5\u0131 iykemlesiwshe\u0144lik neni a\u0144latad\u0131?", ["\u00c1ste \u00f3zgeriw", "Tez \u00f3zgeriw", "Joq", "Ortasha \u00f3zgeriw"], 1], ["Bahalard\u0131\u0144 qata\u0144l\u0131\u01f5\u0131 neni a\u0144latad\u0131?", ["\u00c1sten \u00f3zgeriw", "Tez \u00f3zgeriw", "Joq", "Ortasha \u00f3zgeriw"], 0], ["Makro te\u0144 salmaql\u0131l\u0131q - bul eger", ["G = T", "C = I", "AD = AS", "NX = 0"], 2], ["Makroekonomikan\u0131\u0144 tiykar\u01f5i maqseti bul", ["Turaql\u0131l\u0131q", "Payda", "Sal\u0131q", "Eksport"], 0], ["Avtonom investiciyalard\u0131\u0144 \u00f3siwinde IS iymekligine qanday t\u00e1sir k\u00f3rsetedi?", ["O\u0144\u01f5a j\u0131lj\u0131yd\u0131", "Shepke j\u0131lj\u0131yd\u0131", "\u00d3zgermeydi", "Vertikal j\u0131lj\u0131yd\u0131"], 0], ["Qayta finanslaw stavkas\u0131n\u0131\u0144 \u00f3siwi LM iymekligine qanday t\u00e1sir k\u00f3rsetedi?", ["O\u0144\u01f5a/t\u00f3menge j\u0131lj\u0131yd\u0131", "Shepke/joqar\u0131\u01f5a j\u0131lj\u0131yd\u0131", "T\u00e1sir etpeydi", "Vertikal j\u0131lj\u0131yd\u0131"], 1], ["Q\u00e1rejet multiplikator\u0131 neni artt\u0131rad\u0131?", ["Importt\u0131\u0144 \u00f3siwi", "Sal\u0131qt\u0131\u0144 \u00f3siwi", "MPC \u00f3siwi", "J\u0131y\u0131nlard\u0131\u0144 \u00f3siwi"], 2], ["Q\u0131s\u0131p sh\u0131\u01f5ar\u0131w effekti neni xarakterleydi?", ["\u00d3siw", "Bahalard\u0131\u0144 t\u00f3menlewi", "B\u00e1ntlikti\u0144 \u00f3siwi", "Sal\u0131qlard\u0131 azayt\u0131w"], 1], ["Devalvaciya sap eksportqa qanday tasir k\u00f3rsetedi?", ["\u00d3zgermeydi", "Sap eksport t\u00fasedi", "Sap eksport \u00f3sedi", "Nollenedi"], 2], ["Likvidlilik qaqpan\u0131nda qanday ja\u01f5day j\u00faz beredi?", ["Stavka art\u0131p barad\u0131", "Stavka minimum bolad\u0131", "Inflyaciya p\u00e1seydi", "D\u00e1ramat art\u0131p barad\u0131"], 1], ["Teylor qa\u01f5\u0131ydas\u0131 neni s\u00e1wlelendiredi?", ["Firmalard\u0131\u0144 investiciyalar\u0131", "Fiskal siyasat", "Byudjet d\u00e1ramatlar\u0131", "Orayl\u0131q bank siyasat\u0131"], 3], ["Negativ real stavka bol\u01f5anda qanday ja\u01f5day j\u00faz beredi?", ["Bahalar turaql\u0131 bolad\u0131", "Talap azayad\u0131", "Talapt\u0131 xoshametleydi", "Sal\u0131qlar \u00f3sedi"], 2]];
+
+var cqs=[], cidx=0, cans=[], csc=0, cmode='full', cpart=0;
+
+function shuf(a){
+  var b=a.slice(),i=b.length,j,t;
+  while(i--){j=Math.floor(Math.random()*(i+1));t=b[i];b[i]=b[j];b[j]=t;}
+  return b;
+}
+
+function showPage(id){
+  var pages=['phome','pquiz','presult'];
+  for(var i=0;i<pages.length;i++) document.getElementById(pages[i]).className='page';
+  document.getElementById(id).className='page show';
+}
+
+function setNav(n){
+  for(var i=0;i<6;i++){var b=document.getElementById('nb'+i);if(b)b.className='nb';}
+  if(n>=0) document.getElementById('nb'+n).className='nb on';
+}
+
+function goHome(){showPage('phome');setNav(0);}
+
+function togglePM(){
+  var m=document.getElementById('pm');
+  m.style.display=(m.style.display==='none'?'':'none');
+}
+
+function buildQuestions(rawList){
+  var out=[];
+  for(var i=0;i<rawList.length;i++){
+    var r=rawList[i];
+    var q=r[0], origOpts=r[1], correctIdx=r[2];
+    var correctText=origOpts[correctIdx];
+    // create indexed array and shuffle
+    var indexed=[];
+    for(var k=0;k<origOpts.length;k++) indexed.push({t:origOpts[k],orig:k});
+    indexed=shuf(indexed);
+    var newCorrect=-1;
+    for(var k=0;k<indexed.length;k++) if(indexed[k].orig===correctIdx){newCorrect=k;break;}
+    out.push({q:q,opts:indexed.map(function(x){return x.t;}),correct:newCorrect});
+  }
+  return out;
+}
+
+function startFull(){
+  cmode='full';
+  cqs=buildQuestions(shuf(DATA));
+  begin();setNav(1);
+}
+
+function startPart(p){
+  cmode='part';cpart=p;
+  var sl=DATA.slice(p*53,(p+1)*53);
+  cqs=buildQuestions(shuf(sl));
+  begin();setNav(p+2);
+  document.getElementById('pm').style.display='none';
+}
+
+function begin(){
+  cidx=0;cans=[];csc=0;
+  document.getElementById('qtot').textContent='/ '+cqs.length;
+  document.getElementById('qlbl').textContent=(cmode==='full'?"TO'LIQ TEST":(cpart+1)+"-BO'LIM");
+  showPage('pquiz');
+  renderQ();
+}
+
+function renderQ(){
+  var q=cqs[cidx];
+  document.getElementById('qno').textContent='SAVOL #'+(cidx+1);
+  document.getElementById('qtxt').textContent=q.q;
+  document.getElementById('qcur').textContent=cidx+1;
+  document.getElementById('qfil').style.width=Math.round(cidx/cqs.length*100)+'%';
+  document.getElementById('btnN').style.display='none';
+  var letters=['A','B','C','D'];
+  var c=document.getElementById('qopts');
+  c.innerHTML='';
+  for(var i=0;i<q.opts.length;i++){
+    (function(idx,letter,text){
+      var btn=document.createElement('button');
+      btn.className='opt';
+      btn.innerHTML='<span class="ol">'+letter+'</span><span>'+text+'</span>';
+      btn.onclick=function(){pickAns(idx,btn);};
+      c.appendChild(btn);
+    })(i,letters[i],q.opts[i]);
+  }
+}
+
+function pickAns(idx,btn){
+  var q=cqs[cidx];
+  var allBtns=document.getElementById('qopts').querySelectorAll('button');
+  for(var i=0;i<allBtns.length;i++) allBtns[i].setAttribute('disabled','true');
+  var correct=(idx===q.correct);
+  if(correct){btn.className='opt ok';csc++;}
+  else{
+    btn.className='opt no';
+    allBtns[q.correct].className='opt ok';
+  }
+  cans.push({q:q.q,opts:q.opts,chosen:idx,correct:q.correct,ok:correct});
+  document.getElementById('btnN').style.display='';
+}
+
+function nextQ(){
+  cidx++;
+  if(cidx>=cqs.length) showResult();
+  else renderQ();
+}
+
+function showResult(){
+  showPage('presult');setNav(0);
+  var tot=cqs.length,pct=Math.round(csc/tot*100);
+  document.getElementById('rpct').textContent=pct+'%';
+  document.getElementById('rtot').textContent=tot;
+  document.getElementById('rcor').textContent=csc;
+  document.getElementById('rwrn').textContent=tot-csc;
+  var t,s;
+  if(pct>=90){t='🏆 Ajoyib natija!';s='Materialni mukammal bilasiz.';}
+  else if(pct>=75){t='✅ Yaxshi natija';s='Bilimingiz yaxshi. Davom eting!';}
+  else if(pct>=50){t='📖 O\'rtacha natija';s='Ko\'proq o\'qish kerak.';}
+  else{t='❌ Qiyin bo\'ldi';s='Mavzularni qayta o\'qib urining.';}
+  document.getElementById('rtit').textContent=t;
+  document.getElementById('rsub').textContent=s;
+  document.getElementById('rvbox').innerHTML='';
+}
+
+function toggleReview(){
+  var box=document.getElementById('rvbox');
+  if(box.innerHTML!==''){box.innerHTML='';return;}
+  var letters=['A','B','C','D'];
+  var html='';
+  for(var i=0;i<cans.length;i++){
+    var a=cans[i];
+    var ct=a.opts[a.correct];
+    var ch=a.opts[a.chosen];
+    html+='<div class="rv '+(a.ok?'c':'w')+'">';
+    html+='<div class="rq">'+(i+1)+'. '+a.q+'</div>';
+    html+='<div class="ra">';
+    if(a.ok) html+='<span class="ok">&#10003; '+ct+'</span>';
+    else html+='<span class="bad">&#10007; Siz: '+ch+'</span> &nbsp; <span class="ok">&#10003; '+ct+'</span>';
+    html+='</div></div>';
+  }
+  box.innerHTML=html;
+}
+
+function retry(){if(cmode==='full')startFull();else startPart(cpart);}
+</script>
+</body>
+</html>
